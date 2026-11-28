@@ -1,280 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICB Food Menu | Delicious Meals</title>
-<style>
-:root {
-  --red:#e63946;
-  --dark:#171717;
-  --gold:#ffbe0b;
-  --cream:#fff8ef;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:#222;
-}
-header{
-  background:#171717;
-  color:white;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
-.hero{
-  min-height:390px;
-  display:flex;
-  align-items:center;
-  padding:55px 8%;
-  color:white;
-  background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600') center/cover;
-}
-.hero-content{max-width:650px}
-.hero h1{font-size:clamp(38px,7vw,65px);margin-bottom:18px}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:18px;line-height:1.7;margin-bottom:25px}
-.hero button,.order-btn{
-  background:var(--red);
-  border:none;color:white;
-  padding:13px 23px;
-  border-radius:30px;
-  font-weight:bold;cursor:pointer;
-}
-.hero button:hover,.order-btn:hover{background:#b51f2c}
-.features{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:15px;padding:30px 7%;
-}
-.feature{
-  background:white;padding:22px;
-  text-align:center;border-radius:15px;
-  box-shadow:0 3px 15px #00000012;
-}
-.feature strong{display:block;font-size:22px;color:var(--red);margin-bottom:7px}
-.section{padding:35px 7%}
-.section-title{text-align:center;margin-bottom:25px}
-.section-title h2{font-size:32px;color:#222}
-.section-title p{color:#777;margin-top:8px}
-.toolbar{
-  display:flex;flex-wrap:wrap;gap:12px;
-  margin-bottom:25px;justify-content:center;
-}
-input,select{
-  padding:13px 16px;border:1px solid #ddd;
-  border-radius:25px;font-size:15px;
-  background:white;
-}
-#search{width:min(100%,350px)}
-.categories{
-  display:flex;flex-wrap:wrap;gap:10px;
-  justify-content:center;margin-bottom:30px;
-}
-.category-btn{
-  padding:10px 17px;border:0;
-  border-radius:25px;background:white;
-  cursor:pointer;font-weight:bold;
-}
-.category-btn.active,.category-btn:hover{
-  background:var(--red);color:white;
-}
-.food-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:23px;
-}
-.food-card{
-  background:white;border-radius:17px;
-  overflow:hidden;
-  box-shadow:0 5px 20px #00000012;
-  transition:.3s;
-}
-.food-card:hover{transform:translateY(-7px)}
-.food-card img{
-  width:100%;height:185px;object-fit:cover;
-  background:#eee;
-}
-.food-info{padding:17px}
-.food-info h3{font-size:19px;margin-bottom:9px}
-.food-info p{font-size:14px;color:#777;line-height:1.5;min-height:42px}
-.food-bottom{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-top:17px;gap:8px;
-}
-.price{color:var(--red);font-weight:900;font-size:19px}
-.tag{
-  display:inline-block;background:#fff0d1;
-  color:#875400;padding:5px 10px;
-  border-radius:20px;font-size:11px;
-  margin-bottom:10px;
-}
-.order-btn{padding:10px 15px;font-size:13px}
-.empty{text-align:center;padding:35px;color:#777;display:none}
-footer{
-  background:#171717;color:white;
-  text-align:center;padding:35px 15px;
-  margin-top:50px;
-}
-footer h2{color:var(--gold);margin-bottom:10px}
-footer p{line-height:1.8;color:#ccc}
-@media(max-width:600px){
-  header{justify-content:center;text-align:center}
-  nav{width:100%}
-  nav a{margin:0 6px;font-size:13px}
-  .hero{min-height:350px}
-  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .food-card img{height:130px}
-  .food-info{padding:11px}
-  .food-info h3{font-size:15px}
-  .food-info p{font-size:12px}
-  .price{font-size:15px}
-  .order-btn{padding:8px;font-size:11px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ICB Cafeteria Food Ordering System featuring Kenyan and international meals.">
+
+    <title>ICB Cafeteria | Food Ordering System</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header>
-  <div class="logo">🍽 ICB FOOD MENU</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#menu">Our Menu</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🍽 ICB FOOD MENU</div>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <h1>Good Food. <span>Great Taste.</span></h1>
-    <p>Discover delicious Kenyan traditional meals and international favourites, freshly prepared to make every moment special.</p>
-    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Our Menu →</button>
-  </div>
-</section>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Our Menu</a>
+            <a href="#about">About Us</a>
+        </nav>
+    </header>
 
-<section class="features">
-  <div class="feature"><strong>60+</strong> Delicious Foods</div>
-  <div class="feature"><strong>🇰🇪</strong> Kenyan Specialties</div>
-  <div class="feature"><strong>🍕</strong> International Meals</div>
-  <div class="feature"><strong>⭐</strong> Great Taste</div>
-</section>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Good Food. <span>Great Taste.</span></h1>
 
-<section class="section" id="menu">
-  <div class="section-title">
-    <h2>Explore Our Menu 🍴</h2>
-    <p>Find your favourite meal from our delicious collection.</p>
-  </div>
+            <p>
+                Discover delicious Kenyan traditional meals
+                and international favourites. Fresh flavours,
+                affordable prices and wonderful experiences.
+            </p>
 
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="🔍 Search for food..." oninput="renderFoods()">
-    <select id="sort" onchange="renderFoods()">
-      <option value="default">Sort: Default</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-      <option value="name">Name: A to Z</option>
-    </select>
-  </div>
-
-  <div class="categories" id="categories"></div>
-  <div class="food-grid" id="foodGrid"></div>
-  <div class="empty" id="empty">No foods found. Try another search.</div>
-</section>
-
-<section class="section" id="about">
-  <div class="section-title">
-    <h2>About Our Food Menu ❤️</h2>
-    <p>Celebrating the taste of Kenya and the world.</p>
-  </div>
-  <p style="text-align:center;line-height:1.8;color:#666;max-width:750px;margin:auto">
-    ICB Food Menu is a food ordering website project showcasing a variety of meals,
-    from traditional Kenyan favourites to popular international dishes.
-    Explore our menu, discover new flavours and choose what you love.
-  </p>
-</section>
-
-<footer>
-  <h2>🍽 ICB FOOD MENU</h2>
-  <p>Delicious meals. Wonderful experiences.</p>
-  <p>© 2026 ICB Food Ordering System. All Rights Reserved.</p>
-  <p>Designed for ICB 3215 Group Assignment.</p>
-</footer>
-
-<script>
-let foods=[];
-let activeCategory="All";
-
-async function loadFoods(){
-  try{
-    const response=await fetch('./foods.json');
-    if(!response.ok) throw new Error("Food data not found");
-    foods=await response.json();
-    createCategories();
-    renderFoods();
-  }catch(error){
-    document.getElementById("foodGrid").innerHTML=
-      '<p style="color:red;text-align:center">Unable to load foods. Check that foods.json is in the repository root.</p>';
-  }
-}
-
-function createCategories(){
-  const categories=["All",...new Set(foods.map(food=>food.category))];
-  document.getElementById("categories").innerHTML=categories.map(category=>
-    `<button class="category-btn ${category===activeCategory?'active':''}"
-    onclick="setCategory('${category.replace(/'/g,"\\'")}')">${category}</button>`
-  ).join("");
-}
-
-function setCategory(category){
-  activeCategory=category;
-  createCategories();
-  renderFoods();
-}
-
-function renderFoods(){
-  const query=document.getElementById("search").value.toLowerCase();
-  let filtered=foods.filter(food=>
-    (activeCategory==="All"||food.category===activeCategory)&&
-    (food.name.toLowerCase().includes(query)||
-     food.description.toLowerCase().includes(query)||
-     food.category.toLowerCase().includes(query))
-  );
-
-  const sort=document.getElementById("sort").value;
-  if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
-  if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
-  if(sort==="name")filtered.sort((a,b)=>a.name.localeCompare(b.name));
-
-  document.getElementById("empty").style.display=filtered.length?"none":"block";
-
-  document.getElementById("foodGrid").innerHTML=filtered.map(food=>`
-    <article class="food-card">
-      <img src="${food.image}" alt="${food.name}" loading="lazy"
-      onerror="this.src='https://placehold.co/600x400?text=Food+Image'">
-      <div class="food-info">
-        <span class="tag">${food.category}</span>
-        <h3>${food.name}</h3>
-        <p>${food.description}</p>
-        <div class="food-bottom">
-          <span class="price">KSh ${Number(food.price).toLocaleString()}</span>
-          <button class="order-btn" onclick="orderFood('${food.name.replace(/'/g,"\\'")}')">Order Now</button>
+            <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+                Explore Our Menu →
+            </button>
         </div>
-      </div>
-    </article>
-  `).join("");
-}
+    </section>
 
-function orderFood(name){
-  alert("You selected "+name+". Ordering functionality can be connected next!");
-}
+    <!-- Features -->
+    <section class="features">
+        <div class="feature">
+            <strong>60</strong>
+            Delicious Meals
+        </div>
 
-loadFoods();
-</script>
+        <div class="feature">
+            <strong>🇰🇪</strong>
+            Kenyan Specialties
+        </div>
+
+        <div class="feature">
+            <strong>🍕</strong>
+            International Foods
+        </div>
+
+        <div class="feature">
+            <strong>⭐</strong>
+            Quality Experience
+        </div>
+    </section>
+
+    <!-- Food Menu -->
+    <main class="section" id="menu">
+
+        <div class="section-title">
+            <h2>Explore Our Menu 🍴</h2>
+            <p>Discover your favourite meals from our collection.</p>
+        </div>
+
+        <!-- Search and Sorting -->
+        <div class="toolbar">
+            <input
+                type="search"
+                id="search"
+                placeholder="🔍 Search for food..."
+                aria-label="Search foods">
+
+            <select id="sort" aria-label="Sort foods">
+                <option value="default">Default Order</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+
+        <!-- Food Categories -->
+        <div class="categories" id="categories"></div>
+
+        <!-- Food Cards Generated by JavaScript -->
+        <div class="food-grid" id="foodGrid"></div>
+
+        <div class="empty" id="empty">
+            No foods found. Try another search.
+        </div>
+
+    </main>
+
+    <!-- About -->
+    <section class="section" id="about">
+
+        <div class="section-title">
+            <h2>About ICB Food Menu ❤️</h2>
+            <p>Celebrating the taste of Kenya and the world.</p>
+        </div>
+
+        <p style="text-align:center;max-width:750px;margin:auto">
+            ICB Cafeteria Food Ordering System is a web application
+            developed for the ICB 3215 Web Application Technologies
+            group assignment. It allows customers to browse meals,
+            search food items, add meals to a shopping cart and
+            place orders through an interactive interface.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🍽 ICB FOOD MENU</h2>
+
+        <p>Delicious Meals. Wonderful Experiences.</p>
+
+        <p>Kenyan Traditional and International Cuisine</p>
+
+        <p>ICB 3215 - Group 6 Assignment</p>
+
+        <p>© 2026 ICB Cafeteria. All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
