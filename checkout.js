@@ -72,13 +72,4 @@ form.addEventListener("submit", function(event) {
   localStorage.setItem("icbFoodOrders", JSON.stringify(orders));
   localStorage.removeItem("icbFoodCart");
 
-  message.textContent =
-    "Order placed successfully! Reference: " + order.reference;
-
-  form.reset();
-  form.style.display = "none";
-  summary.innerHTML = "<p>Thank you for ordering with ICB Food Menu!</p>";
-  totalDisplay.textContent = "0";
-});
-
-showOrder();
+  window.location.href = "success.html";
