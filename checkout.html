@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | ICB Food Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍽 ICB FOOD MENU</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#menu">Menu</a>
+    <a href="cart.html">My Cart</a>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="section-title">
+    <h2>🛍 Complete Your Order</h2>
+    <p>Enter your details to place your food order.</p>
+  </div>
+
+  <div class="cart-container">
+    <h3>Order Summary</h3>
+    <div id="orderSummary"></div>
+
+    <h3>Total: KSh <span id="checkoutTotal">0</span></h3>
+
+    <form id="checkoutForm">
+      <label for="customerName">Full Name</label>
+      <input
+        type="text"
+        id="customerName"
+        placeholder="Enter your full name"
+        required
+      >
+
+      <label for="customerPhone">Phone Number</label>
+      <input
+        type="tel"
+        id="customerPhone"
+        placeholder="e.g. 0712345678"
+        required
+      >
+
+      <p id="checkoutMessage"></p>
+
+      <button type="submit" class="primary-btn">
+        Place My Order
+      </button>
+    </form>
+
+    <p style="margin-top:20px">
+      <a href="cart.html">← Return to Cart</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ICB FOOD MENU | Group 6 Cafeteria Food Ordering System</p>
+</footer>
+
+</body>
+</html>
